@@ -1,6 +1,6 @@
 # LakeHub
 
-Aplicativo desktop ultraleve, rápido e 100% offline para Windows, reunindo em um só lugar **rotina diária em post-its**, **rotina semanal fixa**, **atalhos de programas**, **organizador inteligente de pastas** e **limpeza segura de disco com suporte a múltiplas partições**.
+Hub desktop, reunindo em um só lugar **rotina diária em post-its**, **rotina semanal fixa**, **atalhos de programas**, **organizador inteligente de pastas** e **limpeza disco com suporte a múltiplas partições**.
 
 ---
 
