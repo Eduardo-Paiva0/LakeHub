@@ -1,0 +1,16 @@
+Coloque aqui as logos dos aplicativos que você quer usar nos Atalhos do LakeHub.
+
+Formatos aceitos: .png, .svg, .webp, .jpg, .ico
+
+Como funciona o reconhecimento automático:
+- Nomeie o arquivo com o nome do app (exemplos):
+  steam.png
+  chrome.png
+  discord.png
+  spotify.png
+  vscode.png
+  github.svg
+  youtube.png
+
+Você também pode selecionar qualquer imagem desta pasta manualmente ao criar ou editar um atalho.
+Depois de adicionar novas imagens, clique em "Recarregar logos" na aba Atalhos (não precisa reiniciar o app).

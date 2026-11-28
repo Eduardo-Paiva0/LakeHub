@@ -1,0 +1,24 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+src-tauri/target/
+LakeHub.exe
+WebView2Loader.dll
+*.zip
+/fonts/
+
+# Environment & Local DB
+.env
+.env.local
+*.db
+*.db-shm
+*.db-wal
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

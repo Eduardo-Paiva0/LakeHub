@@ -1,0 +1,47 @@
+[package]
+name = "lakehub"
+version = "0.1.0"
+description = "LakeHub — hub diário desktop para Windows"
+authors = ["LakeHub"]
+edition = "2021"
+
+[[bin]]
+name = "lakehub"
+path = "src/main.rs"
+
+[lib]
+name = "organizer_lib"
+crate-type = ["rlib"]
+test = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+trash = "5"
+sysinfo = "0.33"
+walkdir = "2"
+dirs = "5"
+thiserror = "2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[features]
+# Embute a pasta dist/ dentro do .exe final (usado em builds de produção sem Vite)
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

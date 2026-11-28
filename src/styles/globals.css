@@ -1,0 +1,580 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Dark Place Glass — Default Design Tokens */
+  --bg-app: #080c0b;
+  --bg-surface: #111917;
+  --glass-rgb: 17, 25, 23;
+  --glass-opacity: 0.56;
+  --glass-blur: 16px;
+  --glass-border: rgba(210, 224, 217, 0.12);
+  --glass-border-top: rgba(225, 238, 232, 0.22);
+  --glass-border-hover: rgba(225, 238, 232, 0.28);
+  --glass-highlight: rgba(255, 255, 255, 0.11);
+
+  --item-surface: rgba(255, 255, 255, 0.032);
+  --item-surface-hover: rgba(255, 255, 255, 0.068);
+  --nav-hover: rgba(215, 230, 223, 0.05);
+  --border-subtle: rgba(210, 224, 217, 0.09);
+
+  --text-primary: #d7e0da;
+  --text-muted: #8fa39a;
+  --accent: #d11f2d;
+  --accent-hover: #e52d3b;
+  --accent-rgb: 209, 31, 45;
+
+  --status-ok: #68b087;
+  --status-warn: #d49b42;
+
+  --radius-panel: 14px;
+  --radius-control: 9px;
+  --grain-opacity: 0.024;
+
+  --font-display: "Compacta", "Anton", "Barlow Condensed", sans-serif;
+  --font-body: "Aktiv Grotesk Condensed", "Barlow Condensed", "IBM Plex Sans", sans-serif;
+  --font-note: "Feltpen", "Kalam", cursive;
+  --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: cubic-bezier(0.42, 0, 0.2, 1);
+  color-scheme: dark;
+}
+
+html:not(.dark) {
+  --nav-hover: rgba(20, 29, 26, 0.048);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: rgba(var(--accent-rgb), 0.3);
+    color: var(--text-primary);
+  }
+}
+
+/* Layered Atmospheric Background — adds depth behind Liquid Glass while honoring custom bg colors */
+.atmosphere-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg-app);
+  background-image:
+    radial-gradient(
+      58% 52% at 16% 10%,
+      rgba(215, 232, 224, 0.085) 0%,
+      rgba(215, 232, 224, 0.02) 48%,
+      transparent 76%
+    ),
+    radial-gradient(
+      52% 48% at 86% 86%,
+      rgba(var(--accent-rgb), 0.16) 0%,
+      rgba(var(--accent-rgb), 0.04) 46%,
+      transparent 75%
+    ),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+html:not(.dark) .atmosphere-bg {
+  background-image:
+    radial-gradient(
+      60% 52% at 14% 10%,
+      rgba(128, 158, 146, 0.24) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      46% 44% at 88% 88%,
+      rgba(var(--accent-rgb), 0.1) 0%,
+      transparent 70%
+    );
+}
+
+html[data-performance="true"] .atmosphere-bg {
+  background-image: none;
+}
+
+/* Painted Spiral Logo Mask */
+.lakehub-spiral-mark {
+  background-color: var(--text-primary);
+  -webkit-mask-image: url("../assets/lakehub-spiral.png");
+  mask-image: url("../assets/lakehub-spiral.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: transform 280ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.font-note {
+  font-family: var(--font-note);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.film-grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Structural Liquid Glass Panel with subtle vertical sheen + multi-layer depth */
+.glass-panel {
+  background-color: rgba(var(--glass-rgb), var(--glass-opacity));
+  background-image: linear-gradient(
+    168deg,
+    rgba(255, 255, 255, 0.048) 0%,
+    rgba(255, 255, 255, 0.01) 42%,
+    rgba(0, 0, 0, 0.09) 100%
+  );
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-top);
+  border-radius: var(--radius-panel);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 18px 42px -18px rgba(0, 0, 0, 0.68),
+    0 2px 8px -2px rgba(0, 0, 0, 0.34);
+  transition: border-color 180ms var(--ease-out);
+}
+
+html:not(.dark) .glass-panel {
+  background-image: linear-gradient(
+    168deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.15) 55%,
+    rgba(20, 29, 26, 0.04) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 14px 34px -18px rgba(20, 29, 26, 0.22),
+    0 2px 8px -2px rgba(20, 29, 26, 0.08);
+}
+
+html[data-performance="true"] .glass-panel,
+html[data-performance="true"] .glass-pill {
+  background-image: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.glass-pill {
+  background-color: rgba(var(--glass-rgb), calc(var(--glass-opacity) + 0.05));
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-top);
+  border-radius: var(--radius-control);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 6px 18px -10px rgba(0, 0, 0, 0.52);
+}
+
+/* Velvety Soft Hover for Sidebar Menu Tabs */
+.nav-tab {
+  border-radius: var(--radius-control);
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.nav-tab:hover:not([data-active="true"]) {
+  background-color: var(--nav-hover);
+}
+
+.nav-tab:active {
+  transform: scale(0.97);
+}
+
+/* Elevated Inner Item (no nested blur, tasteful hover depth) */
+.glass-item {
+  background-color: var(--item-surface);
+  border: 1px solid var(--border-subtle);
+  border-top-color: rgba(215, 230, 223, 0.12);
+  border-radius: var(--radius-control);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 2px 6px -3px rgba(0, 0, 0, 0.32);
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.glass-item:hover {
+  background-color: var(--item-surface-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 18px -10px rgba(0, 0, 0, 0.52);
+}
+
+.glass-item-press:hover {
+  transform: translateY(-1px);
+}
+
+.glass-item-press:active {
+  transform: scale(0.97);
+}
+
+/* Recessed Glass Inputs */
+.glass-input {
+  background-color: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-control);
+  color: var(--text-primary);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.24);
+  transition:
+    border-color 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out);
+}
+
+html:not(.dark) .glass-input {
+  background-color: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 3px rgba(20, 29, 26, 0.08);
+}
+
+.glass-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.72;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: rgba(var(--accent-rgb), 0.85);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.24),
+    0 0 0 2px rgba(var(--accent-rgb), 0.16);
+}
+
+/* Primary Crimson Action Button */
+.btn-crimson {
+  background-color: var(--accent);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.08) 100%);
+  color: #f8faf9;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-control);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 18px -6px rgba(var(--accent-rgb), 0.72);
+  transition:
+    background-color 160ms var(--ease-out),
+    transform 120ms var(--ease-out),
+    opacity 140ms var(--ease-out);
+}
+
+.btn-crimson:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-crimson:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-crimson:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+/* Secondary Glass Button */
+.btn-glass {
+  background-color: var(--item-surface);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.06) 100%);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-top);
+  border-radius: var(--radius-control);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 3px 10px -6px rgba(0, 0, 0, 0.48);
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.btn-glass:hover:not(:disabled) {
+  background-color: var(--item-surface-hover);
+  border-color: var(--glass-border-hover);
+}
+
+.btn-glass:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-glass:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Toggle knob with 12% stretch on press */
+.toggle-knob {
+  transition: transform 180ms var(--ease-move);
+}
+
+.toggle-switch:active .toggle-knob {
+  transform: var(--knob-translate, translateX(0)) scaleX(1.12);
+}
+
+.modal-scrim {
+  background-color: rgba(4, 7, 6, 0.7);
+}
+
+/* Recessed Post-it Case Board Surface (gives clear depth beneath floating notes) */
+.routine-board-canvas {
+  contain: layout style;
+  background-color: rgba(0, 0, 0, 0.22);
+  background-image: radial-gradient(rgba(215, 224, 218, 0.085) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-radius: calc(var(--radius-panel) - 4px);
+  box-shadow:
+    inset 0 3px 16px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+html:not(.dark) .routine-board-canvas {
+  background-color: rgba(20, 29, 26, 0.045);
+  background-image: radial-gradient(rgba(20, 29, 26, 0.11) 1px, transparent 1px);
+  box-shadow: inset 0 2px 10px rgba(20, 29, 26, 0.08);
+}
+
+.postit-card {
+  contain: layout style;
+  border-radius: 6px;
+  box-shadow:
+    0 12px 24px -12px rgba(0, 0, 0, 0.62),
+    0 3px 8px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    box-shadow 180ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+
+.postit-card[data-dragging="true"] {
+  will-change: transform;
+  box-shadow:
+    0 24px 42px -12px rgba(0, 0, 0, 0.76),
+    0 8px 18px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Startup Spiral Intro Animation (completes fully before hold & fade) */
+@keyframes spiralSpinIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.56) rotate(-180deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.02) rotate(12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(24deg);
+  }
+}
+
+@keyframes splashWordmarkIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+    letter-spacing: 0.22em;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    letter-spacing: 0.14em;
+  }
+}
+
+.spiral-splash-emblem {
+  animation: spiralSpinIn 860ms var(--ease-out) both;
+}
+
+.spiral-splash-wordmark {
+  animation: splashWordmarkIn 640ms var(--ease-out) 220ms both;
+}
+
+/* Center-Emerge Startup Choreography (objects emerge organically from their own center) */
+@keyframes startupCenterEmerge {
+  from {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.startup-sidebar {
+  transform-origin: center center;
+  animation: startupCenterEmerge 380ms var(--ease-out) 1320ms both;
+}
+
+.startup-header {
+  transform-origin: center center;
+  animation: startupCenterEmerge 360ms var(--ease-out) 1380ms both;
+}
+
+.startup-capture {
+  transform-origin: center center;
+  animation: startupCenterEmerge 360ms var(--ease-out) 1440ms both;
+}
+
+.startup-board {
+  transform-origin: center center;
+  animation: startupCenterEmerge 400ms var(--ease-out) 1500ms both;
+}
+
+.startup-side {
+  transform-origin: center center;
+  animation: startupCenterEmerge 400ms var(--ease-out) 1560ms both;
+}
+
+/* Everyday UI Motion — subtle center emerge (no bottom rise) */
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes itemEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes popoverEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes confirmPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(104, 176, 135, 0.48);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(104, 176, 135, 0);
+  }
+}
+
+.animate-view-enter {
+  transform-origin: center center;
+  animation: viewEnter 200ms var(--ease-out) both;
+}
+
+.animate-item-enter {
+  transform-origin: center center;
+  animation: itemEnter 180ms var(--ease-out) both;
+}
+
+.stagger-row {
+  transform-origin: center center;
+  animation: itemEnter 180ms var(--ease-out) both;
+  animation-delay: calc(min(var(--row-index, 0), 8) * 30ms);
+}
+
+.animate-popover-enter {
+  transform-origin: top right;
+  animation: popoverEnter 180ms var(--ease-out) both;
+}
+
+.animate-modal-enter {
+  transform-origin: center center;
+  animation: popoverEnter 190ms var(--ease-out) both;
+}
+
+.animate-confirm-pulse {
+  animation: confirmPulse 380ms var(--ease-out);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(143, 163, 154, 0.24);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(143, 163, 154, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
